@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const userController_1 = require("../controllers/userController/userController");
+const validate_1 = require("../middlewares/validate");
+const userValidator_1 = require("../validators/userValidator");
+const router = (0, express_1.Router)();
+router.post('/', (0, validate_1.validate)(userValidator_1.createUserSchema), userController_1.createUser);
+router.get('/', (0, validate_1.validate)(userValidator_1.queryUserSchema, 'query'), userController_1.listUsers);
+router.get('/:id', userController_1.getUser);
+router.put('/:id', (0, validate_1.validate)(userValidator_1.updateUserSchema), userController_1.updateUser);
+router.delete('/:id', userController_1.deleteUser);
+router.post('/by-first-char', (0, validate_1.validate)(validate_1.firstCharSchema), userController_1.getUsersByFirstChar);
+exports.default = router;
